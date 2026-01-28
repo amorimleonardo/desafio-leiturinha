@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: leiturinha_mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: leiturinha
+      MYSQL_USER: leiturinha
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
